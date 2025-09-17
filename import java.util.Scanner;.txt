@@ -1,0 +1,48 @@
+import java.util.Scanner;
+
+public class RunBloodData {
+
+    // Inner class BloodData
+    static class BloodData {
+        static String bloodType;
+        static String rhFactor;
+
+        // Default constructor
+        public BloodData() {
+            bloodType = "O";
+            rhFactor = "+";
+        }
+
+        // Overloaded constructor
+        public BloodData(String bt, String rh) {
+            bloodType = bt;
+            rhFactor = rh;
+        }
+
+        // Display method
+        public void display() {
+            System.out.println("Blood Type: " + bloodType + rhFactor);
+        }
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter blood type (O, A, B, AB): ");
+        String input1 = scanner.nextLine().trim();
+
+        System.out.print("Enter Rhesus factor (+ or -): ");
+        String input2 = scanner.nextLine().trim();
+
+        BloodData bd;
+
+        if (input1.isEmpty() || input2.isEmpty()) {
+            bd = new BloodData(); // default constructor
+        } else {
+            bd = new BloodData(input1, input2); // overloaded constructor
+        }
+
+        bd.display(); // confirmation message
+    }
+}
